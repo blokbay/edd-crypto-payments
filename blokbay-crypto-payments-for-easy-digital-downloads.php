@@ -1,0 +1,49 @@
+<?php
+/**
+ * Plugin Name:       Blokbay Crypto Payments for Easy Digital Downloads
+ * Plugin URI:        https://blokbay.com/crypto-payment-gateway
+ * Description:       Accept USDT, USDC, ETH, BTC and SOL in Easy Digital Downloads. Funds go from the buyer directly to your wallet. 1% per payment, no monthly fee.
+ * Version:           1.0.0
+ * Requires at least: 6.7
+ * Requires PHP:      7.4
+ * Requires Plugins:  easy-digital-downloads
+ * Author:            Blokbay
+ * Author URI:        https://blokbay.com
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       blokbay-crypto-payments-for-easy-digital-downloads
+ * Domain Path:       /languages
+ *
+ * @package Blokbay_EDD
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'BLOKBAY_EDD_VERSION', '1.0.0' );
+define( 'BLOKBAY_EDD_FILE', __FILE__ );
+
+/**
+ * Loads the gateway once Easy Digital Downloads is available.
+ */
+function blokbay_edd_init() {
+	if ( ! function_exists( 'EDD' ) || ! function_exists( 'edd_get_order' ) ) {
+		return;
+	}
+	require_once __DIR__ . '/includes/class-blokbay-edd-api.php';
+	require_once __DIR__ . '/includes/class-blokbay-edd-gateway.php';
+	Blokbay_EDD_Gateway::instance();
+}
+add_action( 'plugins_loaded', 'blokbay_edd_init', 20 );
+
+/**
+ * Adds a "Settings" link on the Plugins screen.
+ *
+ * @param array $links Action links.
+ * @return array
+ */
+function blokbay_edd_action_links( $links ) {
+	$url = admin_url( 'edit.php?post_type=download&page=edd-settings&tab=gateways&section=blokbay' );
+	array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'blokbay-crypto-payments-for-easy-digital-downloads' ) . '</a>' );
+	return $links;
+}
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'blokbay_edd_action_links' );

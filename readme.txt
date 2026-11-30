@@ -1,0 +1,139 @@
+=== Blokbay Crypto Payments for Easy Digital Downloads ===
+Contributors: blokbay
+Tags: crypto payments, bitcoin, usdt, usdc, easy digital downloads
+Requires at least: 6.7
+Tested up to: 7.1
+Requires PHP: 7.4
+Requires Plugins: easy-digital-downloads
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Accept crypto payments in Easy Digital Downloads: USDT, USDC, ETH, BTC and SOL, paid straight to your own wallet. 1% per payment.
+
+== Description ==
+
+Blokbay adds a "Pay with crypto" method to your Easy Digital Downloads checkout. Your customer pays on a Blokbay payment page with your store name and logo, then returns to your store. On that page the customer chooses the coin and the network (and can change them before paying), then pays from a connected wallet, or by address and QR code from any wallet or exchange. The order is completed, and the files become available, when the signed confirmation (webhook) arrives.
+
+= Funds go directly to your wallet =
+
+Blokbay never holds your money. When the buyer pays from a connected wallet, each payment is split in the same transaction (by a public smart contract on the EVM networks): you receive your share in your own wallet the moment the buyer pays. When the buyer pays by address and QR code, they make two exact transfers, one of them to your address (Bitcoin always works this way). On Base, orders from 10 USD can also be paid with a single transfer to a one-time payment address: a public contract with no owner and no withdrawal function, which forwards your share to your wallet. There is no balance on our side, so there are no funds to be held, frozen or released later.
+
+= Simple pricing =
+
+* 1% of each payment, withheld automatically: you receive 99%.
+* No monthly fee, no setup fee, no fixed cost per transaction.
+* The buyer pays the network fee of their own transfer.
+
+= Coins and networks =
+
+* USDT and USDC on Ethereum, BNB Smart Chain (BSC), Arbitrum, Polygon and Solana.
+* USDC on Base.
+* ETH on Ethereum, Base and Arbitrum.
+* SOL on Solana.
+* Bitcoin (BTC), for orders from the equivalent of 100 USD.
+* Payment from a connected wallet (browser or phone), or by address and QR code from any wallet or exchange.
+
+= Made for digital products =
+
+Ebooks, software, licenses, courses, music, templates: the customer pays in crypto and receives the download links as soon as the payment is confirmed, with the usual Easy Digital Downloads receipt and emails. Blockchain transfers cannot be reversed by the payer, so there are no chargebacks. Refunds, when you decide to give one, are sent by you from your wallet.
+
+= Start right away =
+
+Open your Blokbay account with your email, add your wallet address, create your keys and paste them in Easy Digital Downloads. No paperwork and no documents to send.
+
+= Features =
+
+* Signed webhooks (HMAC SHA-256 with a 5 minute tolerance), checked in constant time; the order amount and currency are checked before the order is completed.
+* If the webhook is late, the confirmation page asks the Blokbay API for the payment status.
+* An expired payment marks the pending order as failed; a payment that arrives after expiry still completes the order, because the funds are already in your wallet.
+* Idempotent payment creation: a repeated checkout for the same order and amount reuses the same payment.
+* Works next to the other Blokbay plugins (for example the WooCommerce one) on the same site.
+
+= Requirements =
+
+* Easy Digital Downloads 3.x.
+* Store currency: USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD or AED. The buyer pays in crypto at the current exchange rate.
+* A Blokbay account (free) and a wallet address for each coin you want to accept: an EVM address (USDT, USDC and ETH), a Solana address (USDT, USDC and SOL on Solana) and a Bitcoin address.
+
+You remain the seller: you are responsible for your store, your products and your obligations towards your customers, including taxes and invoices.
+
+== External services ==
+
+This plugin connects to the Blokbay payments service (https://blokbay.com), which is needed to create and confirm crypto payments. Nothing is sent until a customer chooses "Pay with crypto" at checkout.
+
+What is sent and when:
+
+* When the customer places an order with this method, the plugin sends to `https://blokbay.com/api/v1/payments`, with your secret key: the order total in the store currency, the currency, the order id (as reference), a description ("Order 123"), the email of the customer, the address of the confirmation page (it contains the order id and the receipt hash of the order) and the address of the failed transaction page, and an `Idempotency-Key` header built from the order id, the purchase key and the amount, so that a repeated checkout reuses the same payment. The customer is then redirected to the Blokbay payment page `https://blokbay.com/pay/<payment id>`.
+* When the customer returns to the confirmation page and the order is not yet complete, the plugin asks `https://blokbay.com/api/v1/payments/<payment id>` for the payment status (no customer data is sent).
+* Blokbay sends signed webhook requests to your store (`https://your-store/?edd-listener=blokbay`) when a payment is paid or expires. The plugin only reads them.
+
+No data is sent to any other service, and the plugin does not collect usage statistics.
+
+* Terms of service: https://blokbay.com/terms
+* Privacy policy: https://blokbay.com/privacy
+* API documentation: https://blokbay.com/docs/api
+
+== Installation ==
+
+1. Install the plugin from Plugins > Add New (search "Blokbay"), or upload the zip in Plugins > Add New > Upload plugin, then activate it. Easy Digital Downloads must be active.
+2. Open your Blokbay dashboard at https://blokbay.com/dashboard/gateway ("Payments on your site"): add your wallet addresses, create the secret key (shown only once) and copy the public key and the webhook signing secret.
+3. In Downloads > Settings > Payments > Crypto (Blokbay): paste the secret key, the public key and the webhook signing secret and save.
+4. In Downloads > Settings > Payments > General: enable "Crypto (Blokbay)" among the active gateways.
+5. In the Blokbay dashboard set the webhook URL shown under the "Webhook signing secret" field (`https://your-store/?edd-listener=blokbay`) and press "Send a test event".
+6. Place a small real order (from the equivalent of 1 USD with stablecoins on Polygon or Base the network fee is a few cents). There is no test mode with fake money.
+
+== Frequently Asked Questions ==
+
+= Does Blokbay hold my money? =
+
+No. Payments from a connected wallet are split in the same transaction and your share goes straight to your wallet. Payments by address and QR code are two exact transfers made by the buyer, one of them to your address (Bitcoin always works this way); the one-time payment address on Base is a public contract with no owner and no withdrawal function, which forwards your share to your wallet. Blokbay has no balance in your name.
+
+= How much does it cost? =
+
+1% of each payment, withheld automatically. There is no monthly fee and no fixed cost.
+
+= Which currency must my store use? =
+
+USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD or AED. The amount is converted to crypto at the current public exchange rate, locked when the buyer chooses the coin. For other store currencies the method is hidden at checkout and the settings page shows a notice.
+
+= When does the customer get the download links? =
+
+When the payment is confirmed on the blockchain and the signed webhook reaches your store, the order is completed and Easy Digital Downloads sends the usual purchase receipt. If the webhook is late, the confirmation page checks the status with the Blokbay API.
+
+= What happens if the customer does not pay? =
+
+The payment page stays open for 24 hours. Once the customer picks a coin, the page shows how long the amount is locked (from 15 minutes to a few hours, depending on the coin and on how the customer pays). If nothing arrives in time, the payment expires and the pending order is marked as failed.
+
+= Can a buyer reverse a payment? =
+
+No. A confirmed blockchain transfer cannot be charged back by the payer. If you want to refund a customer, you send the refund from your wallet.
+
+= Does it work with subscriptions (Recurring Payments)? =
+
+Not yet: this version handles one-time purchases. Crypto transfers are pushed by the buyer, so they cannot be charged automatically every month.
+
+= Is there a test mode? =
+
+There is no test mode with fake money, so that a test can never complete real orders. A real payment of 1 USD with USDC on Polygon or Base costs a few cents of network fee.
+
+= Where do I get support? =
+
+Use the support forum of this plugin or write to mail@blokbay.com.
+
+== Screenshots ==
+
+1. "Pay with crypto" in the Easy Digital Downloads checkout.
+2. The Blokbay payment page: the customer chooses the coin and pays from their wallet.
+3. Plugin settings in Downloads > Settings > Payments > Crypto (Blokbay).
+4. The completed order with the transaction hash and the payment notes.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release: Easy Digital Downloads gateway, hosted payment page, signed webhooks, status check on the confirmation page, store currencies USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD and AED.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+First release.
