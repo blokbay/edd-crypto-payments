@@ -1,5 +1,7 @@
 # Blokbay Crypto Payments for Easy Digital Downloads
 
+> **Decentralized crypto payment gateway** by [Blokbay](https://blokbay.com/crypto-payment-gateway): non-custodial, each payment is settled on the blockchain and goes straight to your own wallet, never to a Blokbay wallet. The 1% fee is withheld in the same transaction.
+
 Payment gateway for Easy Digital Downloads (WordPress): accept USDT, USDC, ETH, BTC and SOL, paid straight to your own wallet. 1% per payment, no monthly fee. License GPL-2.0-or-later.
 
 The plugin is under review in the official WordPress.org plugin directory (slug `blokbay-crypto-payments-for-easy-digital-downloads`). Until it is approved, download the zip from the [Releases](../../releases) of this repository and upload it in Plugins > Add New Plugin > Upload Plugin.
