@@ -1,19 +1,19 @@
-=== Blokbay Crypto Payments for Easy Digital Downloads ===
+=== Blokbay Crypto Payments for Easy Digital Downloads – Decentralized USDT & USDC ===
 Contributors: blokbay
 Tags: crypto payments, bitcoin, usdt, usdc, easy digital downloads
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: easy-digital-downloads
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Accept crypto payments in Easy Digital Downloads: USDT, USDC, ETH, BTC and SOL, paid straight to your own wallet. 1% per payment.
+Decentralized Crypto Payment Gateway for Easy Digital Downloads: USDT, USDC, ETH, BTC and SOL straight to your wallet. 1% fee.
 
 == Description ==
 
-Blokbay adds a "Pay with crypto" method to your Easy Digital Downloads checkout. Your customer pays on a Blokbay payment page with your store name and logo, then returns to your store. On that page the customer chooses the coin and the network (and can change them before paying), then pays from a connected wallet, or by address and QR code from any wallet or exchange. The order is completed, and the files become available, when the signed confirmation (webhook) arrives.
+Decentralized Crypto Payment Gateway. Blokbay adds a "Pay with crypto" method to your Easy Digital Downloads checkout. Your customer pays on a Blokbay payment page with your store name and logo, then returns to your store. On that page the customer chooses the coin and the network (and can change them before paying), then pays from a connected wallet, or by address and QR code from any wallet or exchange. The order is completed, and the files become available, when the signed confirmation (webhook) arrives.
 
 = Funds go directly to your wallet =
 
@@ -129,6 +129,9 @@ Use the support forum of this plugin or write to mail@blokbay.com.
 4. The completed order with the transaction hash and the payment notes.
 
 == Changelog ==
+
+= 1.1.1 =
+* New plugin title and description: Decentralized Crypto Payment Gateway. No change to how payments work.
 
 = 1.1.0 =
 * Connect with Blokbay in one click: a button in the settings signs you in to Blokbay, lets you confirm your wallet address and brings you back with the API keys and the webhook set up. Nothing to copy.

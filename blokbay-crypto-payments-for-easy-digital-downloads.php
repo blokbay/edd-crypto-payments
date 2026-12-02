@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Blokbay Crypto Payments for Easy Digital Downloads
+ * Plugin Name:       Blokbay Crypto Payments for Easy Digital Downloads – Decentralized USDT & USDC
  * Plugin URI:        https://blokbay.com/crypto-payment-gateway
- * Description:       Accept USDT, USDC, ETH, BTC and SOL in Easy Digital Downloads. Funds go from the buyer directly to your wallet. 1% per payment, no monthly fee.
- * Version:           1.1.0
+ * Description:       Decentralized Crypto Payment Gateway. Accept USDT, USDC, ETH, BTC and SOL in Easy Digital Downloads. Funds go from the buyer directly to your wallet. 1% per payment, no monthly fee.
+ * Version:           1.1.1
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Requires Plugins:  easy-digital-downloads
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BLOKBAY_EDD_VERSION', '1.1.0' );
+define( 'BLOKBAY_EDD_VERSION', '1.1.1' );
 define( 'BLOKBAY_EDD_FILE', __FILE__ );
 
 /**
