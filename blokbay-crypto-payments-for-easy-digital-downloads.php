@@ -3,7 +3,7 @@
  * Plugin Name:       Blokbay Crypto Payments for Easy Digital Downloads
  * Plugin URI:        https://blokbay.com/crypto-payment-gateway
  * Description:       Accept USDT, USDC, ETH, BTC and SOL in Easy Digital Downloads. Funds go from the buyer directly to your wallet. 1% per payment, no monthly fee.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Requires Plugins:  easy-digital-downloads
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BLOKBAY_EDD_VERSION', '1.0.0' );
+define( 'BLOKBAY_EDD_VERSION', '1.1.0' );
 define( 'BLOKBAY_EDD_FILE', __FILE__ );
 
 /**
@@ -30,8 +30,18 @@ function blokbay_edd_init() {
 		return;
 	}
 	require_once __DIR__ . '/includes/class-blokbay-edd-api.php';
+	require_once __DIR__ . '/includes/class-blokbay-edd-connect.php';
 	require_once __DIR__ . '/includes/class-blokbay-edd-gateway.php';
 	Blokbay_EDD_Gateway::instance();
+	Blokbay_EDD_Connect::init(
+		array(
+			'capability'   => 'manage_shop_settings',
+			'settings_url' => admin_url( 'edit.php?post_type=download&page=edd-settings&tab=gateways&section=blokbay' ),
+			'webhook_url'  => Blokbay_EDD_Gateway::webhook_url(),
+			'get'          => array( 'Blokbay_EDD_Gateway', 'connection_settings' ),
+			'save'         => array( 'Blokbay_EDD_Gateway', 'save_connection' ),
+		)
+	);
 }
 add_action( 'plugins_loaded', 'blokbay_edd_init', 20 );
 

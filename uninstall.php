@@ -28,6 +28,10 @@ function blokbay_edd_uninstall_site() {
 		unset( $settings['default_gateway'] );
 	}
 	update_option( 'edd_settings', $settings );
+	foreach ( array( 'blokbay_edd_connected', 'blokbay_edd_webhook_ok', 'blokbay_edd_coins' ) as $name ) {
+		delete_option( $name );
+	}
+	delete_transient( 'blokbay_edd_connect_status' );
 }
 
 if ( is_multisite() ) {

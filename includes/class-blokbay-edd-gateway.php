@@ -54,6 +54,7 @@ class Blokbay_EDD_Gateway {
 		add_filter( 'edd_settings_sections_gateways', array( $this, 'settings_section' ) );
 		add_filter( 'edd_settings_gateways', array( $this, 'settings_fields' ) );
 		add_filter( 'edd_settings_sanitize', array( $this, 'sanitize_setting' ), 10, 2 );
+		add_action( 'edd_' . self::OPT . 'connect', array( $this, 'connect_box' ) );
 		add_action( 'edd_' . self::ID . '_cc_form', array( $this, 'checkout_description' ) );
 		add_action( 'edd_gateway_' . self::ID, array( $this, 'process_purchase' ) );
 		add_action( 'init', array( $this, 'listen_webhook' ) );
@@ -160,6 +161,11 @@ class Blokbay_EDD_Gateway {
 				'desc' => esc_html( $intro ),
 				'type' => 'descriptive_text',
 			),
+			self::OPT . 'connect'        => array(
+				'id'   => self::OPT . 'connect',
+				'name' => '',
+				'type' => 'hook',
+			),
 			self::OPT . 'checkout_label' => array(
 				'id'   => self::OPT . 'checkout_label',
 				'name' => __( 'Title', 'blokbay-crypto-payments-for-easy-digital-downloads' ),
@@ -172,6 +178,12 @@ class Blokbay_EDD_Gateway {
 				'name' => __( 'Description', 'blokbay-crypto-payments-for-easy-digital-downloads' ),
 				'type' => 'text',
 				'std'  => self::default_description(),
+			),
+			self::OPT . 'advanced'       => array(
+				'id'   => self::OPT . 'advanced',
+				'name' => '<strong>' . esc_html( Blokbay_EDD_Connect::advanced_title() ) . '</strong>',
+				'desc' => esc_html( Blokbay_EDD_Connect::advanced_note() ),
+				'type' => 'descriptive_text',
 			),
 			self::OPT . 'secret_key'     => array(
 				'id'   => self::OPT . 'secret_key',
@@ -204,6 +216,47 @@ class Blokbay_EDD_Gateway {
 	}
 
 	/**
+	 * Keys and API address for the one-click connection (Blokbay_EDD_Connect).
+	 *
+	 * @return array
+	 */
+	public static function connection_settings() {
+		return array(
+			'secret_key'     => self::option( 'secret_key' ),
+			'public_key'     => self::option( 'public_key' ),
+			'webhook_secret' => self::option( 'webhook_secret' ),
+			'base_url'       => self::option( 'base_url', Blokbay_EDD_API::DEFAULT_BASE ),
+		);
+	}
+
+	/**
+	 * Saves the keys received from the one-click connection and turns the payment method on.
+	 *
+	 * @param array $keys secret_key, public_key, webhook_secret.
+	 */
+	public static function save_connection( array $keys ) {
+		foreach ( array( 'secret_key', 'public_key', 'webhook_secret' ) as $name ) {
+			if ( isset( $keys[ $name ] ) ) {
+				edd_update_option( self::OPT . $name, Blokbay_EDD_API::clean_key( $keys[ $name ] ) );
+			}
+		}
+		$gateways = edd_get_option( 'gateways', array() );
+		$gateways = is_array( $gateways ) ? $gateways : array();
+		if ( empty( $gateways[ self::ID ] ) ) {
+			$gateways[ self::ID ] = '1';
+			edd_update_option( 'gateways', $gateways );
+		}
+	}
+
+	/**
+	 * Connection box and status panel of the settings page (row of type "hook"). The remote calls happen only here, when an
+	 * administrator opens this settings section.
+	 */
+	public function connect_box() {
+		echo Blokbay_EDD_Connect::settings_top( $this->api() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built and escaped piece by piece in Blokbay_EDD_Connect (it contains form fields, which wp_kses_post would remove).
+	}
+
+	/**
 	 * Sanitizes the settings of this plugin on save: keys keep only the characters of a Blokbay key, the API address stays on https.
 	 *
 	 * @param mixed  $value Value (already sanitized by its type).
@@ -233,6 +286,8 @@ class Blokbay_EDD_Gateway {
 		if ( '' === $text ) {
 			$text = self::default_description();
 		}
+		// Only the coins the Blokbay account can really receive (Bitcoin and SOL need their own address).
+		$text = Blokbay_EDD_Connect::only_my_coins( $text );
 		echo '<fieldset id="edd_cc_fields" class="edd-blokbay-description"><p>' . esc_html( $text ) . '</p></fieldset>';
 	}
 
@@ -412,6 +467,7 @@ class Blokbay_EDD_Gateway {
 		if ( '' !== $pk && ! hash_equals( $pk, $ev['account'] ) ) {
 			return array( 400, 'other account' );
 		}
+		Blokbay_EDD_Connect::webhook_seen();
 		if ( 'ping' === $ev['type'] ) {
 			return array( 200, 'pong' );
 		}
