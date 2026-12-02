@@ -12,7 +12,7 @@ The plugin is published in the official [WordPress.org plugin directory](https:/
 3. Downloads > Settings > Payments > **Crypto (Blokbay)**: paste secret key, public key and webhook signing secret, save.
 4. Downloads > Settings > Payments > General: enable **Crypto (Blokbay)**.
 5. Back in Blokbay set the webhook URL to `https://your-store/?edd-listener=blokbay` (shown in the plugin settings) and press **Send a test event**.
-6. Place a small real order to test (there is no test mode with fake money).
+6. Test it: in the Blokbay dashboard, under Payments on your site, turn on Test mode, place an order and press "Simulate payment" on the payment page: no money moves. While test mode is on, real orders can also be completed without any payment, so turn it off before real sales.
 
 ## How it works
 - At checkout the plugin creates a pending order and a payment (`POST /api/v1/payments`, idempotent per order and amount) and redirects to the Blokbay payment page.
@@ -25,3 +25,11 @@ The plugin is published in the official [WordPress.org plugin directory](https:/
 WordPress 6.7+, Easy Digital Downloads 3.x (tested with 3.7.3 on WordPress 7.1), PHP 7.4+, store currency USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD or AED (converted to crypto at the current exchange rate).
 
 Docs: https://blokbay.com/docs/api · Terms: https://blokbay.com/terms · Privacy: https://blokbay.com/privacy · Support: mail@blokbay.com
+
+## Test mode
+
+In the Blokbay dashboard ([Payments on your site](https://blokbay.com/dashboard/gateway)) turn on Test mode. It is off by default and turns off on its own after 24 hours. While it is on, the payments your site creates are test payments: the payment page says TEST, shows no address or QR code and has a "Simulate payment" button, which sends your site the usual payment.paid webhook with "test": true. No money moves and no fee is charged.
+
+Warning: while test mode is on, real orders on your site can also be completed without any payment. Turn it off before you go back to real sales.
+
+A real payment of 1 USD with USDC on Polygon or Base also stays available, for a few cents of network fee.

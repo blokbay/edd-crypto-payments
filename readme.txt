@@ -81,7 +81,7 @@ No data is sent to any other service, and the plugin does not collect usage stat
 3. In Downloads > Settings > Payments > Crypto (Blokbay): paste the secret key, the public key and the webhook signing secret and save.
 4. In Downloads > Settings > Payments > General: enable "Crypto (Blokbay)" among the active gateways.
 5. In the Blokbay dashboard set the webhook URL shown under the "Webhook signing secret" field (`https://your-store/?edd-listener=blokbay`) and press "Send a test event".
-6. Place a small real order (from the equivalent of 1 USD with stablecoins on Polygon or Base the network fee is a few cents). There is no test mode with fake money.
+6. Test it: in the Blokbay dashboard, under Payments on your site, turn on Test mode, place an order and press "Simulate payment" on the payment page: no money moves. While test mode is on, real orders can also be completed without any payment, so turn it off before real sales.
 
 == Frequently Asked Questions ==
 
@@ -115,7 +115,11 @@ Not yet: this version handles one-time purchases. Crypto transfers are pushed by
 
 = Is there a test mode? =
 
-There is no test mode with fake money, so that a test can never complete real orders. A real payment of 1 USD with USDC on Polygon or Base costs a few cents of network fee.
+Yes. In the Blokbay dashboard (https://blokbay.com/dashboard/gateway, "Payments on your site") turn on Test mode. It is off by default and turns off on its own after 24 hours. While it is on, the payments your site creates are test payments: the payment page says TEST, shows no address or QR code and has a "Simulate payment" button, which sends your site the usual payment.paid webhook with "test": true. No money moves and no fee is charged.
+
+Warning: while test mode is on, real orders on your site can also be completed without any payment. Turn it off before you go back to real sales.
+
+A real payment of 1 USD with USDC on Polygon or Base also stays available, for a few cents of network fee.
 
 = Where do I get support? =
 
