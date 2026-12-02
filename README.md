@@ -4,7 +4,7 @@
 
 Payment gateway for Easy Digital Downloads (WordPress): accept USDT, USDC, ETH, BTC and SOL, paid straight to your own wallet. 1% per payment, no monthly fee. License GPL-2.0-or-later.
 
-The plugin is under review in the official WordPress.org plugin directory (slug `blokbay-crypto-payments-for-easy-digital-downloads`). Until it is approved, download the zip from the [Releases](../../releases) of this repository and upload it in Plugins > Add New Plugin > Upload Plugin.
+The plugin is published in the official [WordPress.org plugin directory](https://wordpress.org/plugins/blokbay-crypto-payments-for-easy-digital-downloads/): in your dashboard open Plugins > Add New Plugin, search for Blokbay, install and activate. The zip is also in the [Releases](../../releases) of this repository.
 
 ## Install
 1. WordPress: Plugins > Add New Plugin > Upload Plugin > choose the zip > Activate. Easy Digital Downloads 3.x must be active.
