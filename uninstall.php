@@ -32,6 +32,7 @@ function blokbay_edd_uninstall_site() {
 		delete_option( $name );
 	}
 	delete_transient( 'blokbay_edd_connect_status' );
+	delete_transient( 'blokbay_edd_account' );
 }
 
 if ( is_multisite() ) {

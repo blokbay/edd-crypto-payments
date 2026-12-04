@@ -5,7 +5,7 @@ Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: easy-digital-downloads
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,10 +60,14 @@ You remain the seller: you are responsible for your store, your products and you
 
 == External services ==
 
-This plugin connects to the Blokbay payments service (https://blokbay.com), which is needed to create and confirm crypto payments. Nothing is sent until a customer chooses "Pay with crypto" at checkout.
+This plugin connects to the Blokbay payments service (https://blokbay.com), which is needed to create and confirm crypto payments. Nothing is sent until a customer chooses "Pay with crypto" at checkout, or until an administrator presses one of the buttons of the settings page described below.
 
 What is sent and when:
 
+* Opening the plugin settings page sends nothing. In the admin area the plugin contacts Blokbay only when an administrator presses one of the buttons below.
+* "Connect with Blokbay" (button in the settings): the plugin first asks `https://blokbay.com/api/v1/connect/status` whether the one-click connection is available (no store or user data is sent; the answer is cached for up to 6 hours). The browser is then sent to `https://blokbay.com/connect` with the address of the store, the address to come back to, the webhook address of the store, the platform name ("edd"), the language of the administrator, a random state and a code challenge. After the administrator confirms on blokbay.com, the plugin sends the one-time code and its code verifier to `https://blokbay.com/api/v1/connect/token` and receives the API keys of the account, which it saves in the plugin settings.
+* "Start with just a wallet" (Activate button): the plugin sends to `https://blokbay.com/api/v1/connect/express` the address of the store, its webhook address, the platform name, the language, and the email and wallet address typed in the form. Blokbay creates an account for that email and answers with the API keys.
+* "Check connection" (button in the Status panel of the settings; it also runs once right after a successful "Connect with Blokbay" or "Activate"): the plugin asks `https://blokbay.com/api/v1/connect/status` (no data is sent) and `https://blokbay.com/api/v1/account` with your secret key. Blokbay answers with yes/no flags (wallet set, webhook set and its host name), the coins the account can receive and the amount and date of the last payment received. No customer data is sent. The answer is kept for one day to show the panel.
 * When the customer places an order with this method, the plugin sends to `https://blokbay.com/api/v1/payments`, with your secret key: the order total in the store currency, the currency, the order id (as reference), a description ("Order 123"), the email of the customer, the address of the confirmation page (it contains the order id and the receipt hash of the order) and the address of the failed transaction page, and an `Idempotency-Key` header built from the order id, the purchase key and the amount, so that a repeated checkout reuses the same payment. The customer is then redirected to the Blokbay payment page `https://blokbay.com/pay/<payment id>`.
 * When the customer returns to the confirmation page and the order is not yet complete, the plugin asks `https://blokbay.com/api/v1/payments/<payment id>` for the payment status (no customer data is sent).
 * Blokbay sends signed webhook requests to your store (`https://your-store/?edd-listener=blokbay`) when a payment is paid or expires. The plugin only reads them.
@@ -134,6 +138,11 @@ Use the support forum of this plugin or write to mail@blokbay.com.
 
 == Changelog ==
 
+= 1.1.2 =
+* Privacy: opening the settings page no longer contacts Blokbay. The connection check runs only when you press "Check connection" (new button in the Status panel), "Connect with Blokbay" or "Activate".
+* Translations are no longer bundled in the plugin: WordPress loads them from translate.wordpress.org. The .pot file stays in /languages.
+* The "External services" section of this readme lists every request to blokbay.com, with what is sent and when.
+
 = 1.1.1 =
 * New plugin title and description: Decentralized Crypto Payment Gateway. No change to how payments work.
 
@@ -149,6 +158,9 @@ Use the support forum of this plugin or write to mail@blokbay.com.
 * First release: Easy Digital Downloads gateway, hosted payment page, signed webhooks, status check on the confirmation page, store currencies USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD and AED.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+The settings page makes no request to Blokbay until you press a button. Translations now come from translate.wordpress.org.
 
 = 1.1.0 =
 One-click setup with "Connect with Blokbay", a wallet-only start and a status panel. Saved keys keep working.
