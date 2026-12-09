@@ -15,6 +15,10 @@ Decentralized Crypto Payment Gateway for Easy Digital Downloads: USDT, USDC, ETH
 
 Decentralized Crypto Payment Gateway. Blokbay adds a "Pay with crypto" method to your Easy Digital Downloads checkout. Your customer pays on a Blokbay payment page with your store name and logo, then returns to your store. On that page the customer chooses the coin and the network (and can change them before paying), then pays from a connected wallet, or by address and QR code from any wallet or exchange. The order is completed, and the files become available, when the signed confirmation (webhook) arrives.
 
+Video: installation and a first payment, step by step.
+
+https://www.youtube.com/watch?v=3tNqSRJ-TzY
+
 = Funds go directly to your wallet =
 
 Blokbay never holds your money. When the buyer pays from a connected wallet, each payment is split in the same transaction (by a public smart contract on the EVM networks): you receive your share in your own wallet the moment the buyer pays. When the buyer pays by address and QR code, they make two exact transfers, one of them to your address (Bitcoin always works this way). On Base, orders from 10 USD can also be paid with a single transfer to a one-time payment address: a public contract with no owner and no withdrawal function, which forwards your share to your wallet. There is no balance on our side, so there are no funds to be held, frozen or released later.
@@ -124,6 +128,10 @@ Yes. In the Blokbay dashboard (https://blokbay.com/dashboard/gateway, "Payments 
 Warning: while test mode is on, real orders on your site can also be completed without any payment. Turn it off before you go back to real sales.
 
 A real payment of 1 USD with USDC on Polygon or Base also stays available, for a few cents of network fee.
+
+= I used another crypto payment plugin that is no longer available. How do I switch? =
+
+Keep the old plugin active until your open orders are settled: match each pending order with the transfers received in your wallet and complete it by hand. Then set up this plugin with the same wallet address and pay a small test order. Step by step guides for stores moving from a crypto plugin that was closed: https://blokbay.com/crypto-payment-gateway#switch
 
 = Where do I get support? =
 
