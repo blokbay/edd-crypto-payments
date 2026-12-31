@@ -50,3 +50,6 @@ if ( is_multisite() ) {
 } else {
 	blokbay_edd_uninstall_site();
 }
+
+require_once __DIR__ . '/includes/class-blokbay-edd-chat.php';
+Blokbay_EDD_Chat::uninstall( WP_UNINSTALL_PLUGIN );

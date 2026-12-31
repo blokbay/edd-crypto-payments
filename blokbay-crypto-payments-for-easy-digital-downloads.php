@@ -3,7 +3,7 @@
  * Plugin Name:       Blokbay Crypto Payments for Easy Digital Downloads – Decentralized USDT & USDC
  * Plugin URI:        https://blokbay.com/crypto-payment-gateway
  * Description:       Decentralized Crypto Payment Gateway. Accept USDT, USDC, ETH, BTC and SOL in Easy Digital Downloads. Funds go from the buyer directly to your wallet. 1% per payment, no monthly fee.
- * Version:           1.1.2
+ * Version:           1.2.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Requires Plugins:  easy-digital-downloads
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BLOKBAY_EDD_VERSION', '1.1.2' );
+define( 'BLOKBAY_EDD_VERSION', '1.2.0' );
 define( 'BLOKBAY_EDD_FILE', __FILE__ );
 
 /**
@@ -42,8 +42,20 @@ function blokbay_edd_init() {
 			'save'         => array( 'Blokbay_EDD_Gateway', 'save_connection' ),
 		)
 	);
+	require_once __DIR__ . '/includes/class-blokbay-edd-chat.php';
+	Blokbay_EDD_Chat::init( __FILE__, BLOKBAY_EDD_VERSION );
 }
 add_action( 'plugins_loaded', 'blokbay_edd_init', 20 );
+
+/**
+ * One line under the settings of the plugin, with the link to the settings of the optional chat button.
+ */
+function blokbay_edd_chat_row() {
+	if ( ! current_user_can( Blokbay_EDD_Chat::CAPABILITY ) ) {
+		return;
+	}
+	echo '<p id="blokbay-chat-row"><strong>' . esc_html__( 'Chat button', 'blokbay-crypto-payments-for-easy-digital-downloads' ) . ':</strong> ' . esc_html__( 'Give your customers a private way to write to you. It is optional and off until you turn it on.', 'blokbay-crypto-payments-for-easy-digital-downloads' ) . ' <a href="' . esc_url( Blokbay_EDD_Chat::settings_url() ) . '">' . esc_html__( 'Set up the chat button', 'blokbay-crypto-payments-for-easy-digital-downloads' ) . '</a></p>';
+}
 
 /**
  * Adds a "Settings" link on the Plugins screen.

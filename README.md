@@ -21,8 +21,11 @@ The plugin is published in the official [WordPress.org plugin directory](https:/
 - `payment.expired` marks a pending order as failed. A payment that arrives after expiry still completes the order (the funds are already in your wallet).
 - The amount and currency must match the order, otherwise the order gets a note and is not completed.
 
+## Optional chat button (since 1.2.0)
+Off by default. In **Settings > Blokbay Chat** write your @nickname and turn the button on: your store shows a plain link that opens an end-to-end encrypted chat with you on [Blokbay Chat](https://chat.blokbay.com/). You and your customers sign in with a crypto wallet such as MetaMask: no password, no email, no phone number. No script and no request from your site; never on the cart and checkout pages.
+
 ## Requirements
-WordPress 6.7+, Easy Digital Downloads 3.x (tested with 3.7.3 on WordPress 7.1), PHP 7.4+, store currency USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD or AED (converted to crypto at the current exchange rate).
+WordPress 6.7+, Easy Digital Downloads 3.x (tested with 3.7.3 on WordPress 7.2), PHP 7.4+, store currency USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD or AED (converted to crypto at the current exchange rate).
 
 Docs: https://blokbay.com/docs/api · Terms: https://blokbay.com/terms · Privacy: https://blokbay.com/privacy · Support: mail@blokbay.com
 

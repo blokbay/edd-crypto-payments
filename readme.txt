@@ -2,10 +2,10 @@
 Contributors: blokbay
 Tags: crypto payments, bitcoin, usdt, usdc, easy digital downloads
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: easy-digital-downloads
-Stable tag: 1.1.2
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,10 @@ Ebooks, software, licenses, courses, music, templates: the customer pays in cryp
 
 Open your Blokbay account with your email, add your wallet address, create your keys and paste them in Easy Digital Downloads. No paperwork and no documents to send.
 
+= Optional: a private chat button =
+
+Give your customers a private way to write to you: turn on the chat button in Settings > Blokbay Chat, write your @nickname and a button on your store opens an end-to-end encrypted chat with you on [Blokbay Chat](https://chat.blokbay.com/). You and your customers sign in with a crypto wallet such as MetaMask: no password, no email, no phone number. The button is off by default, it is a plain link and it never appears on the cart and checkout pages. Your customers can also send you USDC or USDT in the chat; the fee is 1% and is paid by the person who receives.
+
 = Features =
 
 * Signed webhooks (HMAC SHA-256 with a 5 minute tolerance), checked in constant time; the order amount and currency are checked before the order is completed.
@@ -76,7 +80,17 @@ What is sent and when:
 * When the customer returns to the confirmation page and the order is not yet complete, the plugin asks `https://blokbay.com/api/v1/payments/<payment id>` for the payment status (no customer data is sent).
 * Blokbay sends signed webhook requests to your store (`https://your-store/?edd-listener=blokbay`) when a payment is paid or expires. The plugin only reads them.
 
+Blokbay Chat (https://chat.blokbay.com), only if you turn on the optional chat button:
+
+* The chat button is off by default. When you turn it on in Settings > Blokbay Chat, the plugin puts on your site a link to `https://chat.blokbay.com/@your-nickname`. Blokbay Chat is a messaging service operated by Blokbay, the author of this plugin.
+* The plugin itself sends no data to Blokbay Chat, neither from your site nor from your dashboard: no remote request, no script, font, image or iframe from outside, no cookie. It cannot check whether a nickname exists.
+* When someone clicks the button, or a link to the chat in the settings page, their browser opens chat.blokbay.com in a new tab, as with any other link. The address contains your nickname and nothing about the visitor, the page or the product, and the button asks the browser not to tell the chat which page the visitor came from. From then on the visitor is using Blokbay Chat, under its own terms.
+* Terms of use of Blokbay Chat: https://chat.blokbay.com/terms
+* What Blokbay Chat stores and for how long: https://chat.blokbay.com/what-we-store
+
 No data is sent to any other service, and the plugin does not collect usage statistics.
+
+Terms and privacy of the Blokbay payments service:
 
 * Terms of service: https://blokbay.com/terms
 * Privacy policy: https://blokbay.com/privacy
@@ -133,6 +147,10 @@ A real payment of 1 USD with USDC on Polygon or Base also stays available, for a
 
 Keep the old plugin active until your open orders are settled: match each pending order with the transfers received in your wallet and complete it by hand. Then set up this plugin with the same wallet address and pay a small test order. Step by step guides for stores moving from a crypto plugin that was closed: https://blokbay.com/crypto-payment-gateway#switch
 
+= Can customers write to me in private from my store? =
+
+Yes, if you turn on the chat button. Open [chat.blokbay.com](https://chat.blokbay.com/), sign in with your crypto wallet and choose your @nickname, then go to Settings > Blokbay Chat in WordPress, write the nickname, turn the button on and save. Your customers need a crypto wallet such as MetaMask to sign in. Messages are end-to-end encrypted: only you and your customer can read them. If you also use the plugin Blokbay Chat Button, the button appears once.
+
 = Where do I get support? =
 
 Use the support forum of this plugin or write to mail@blokbay.com.
@@ -145,6 +163,11 @@ Use the support forum of this plugin or write to mail@blokbay.com.
 4. The completed order with the transaction hash and the payment notes.
 
 == Changelog ==
+
+= 1.2.0 =
+* New, optional and off by default: a chat button that opens an end-to-end encrypted chat with you on Blokbay Chat. Turn it on in Settings > Blokbay Chat with your @nickname. It is a plain link: no script, no request from your site, never on the cart and checkout pages.
+* No change to how payments work. If you do not turn the button on, nothing changes on your store.
+* Tested with WordPress 7.2.
 
 = 1.1.2 =
 * Privacy: opening the settings page no longer contacts Blokbay. The connection check runs only when you press "Check connection" (new button in the Status panel), "Connect with Blokbay" or "Activate".
@@ -166,6 +189,9 @@ Use the support forum of this plugin or write to mail@blokbay.com.
 * First release: Easy Digital Downloads gateway, hosted payment page, signed webhooks, status check on the confirmation page, store currencies USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD and AED.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+New optional chat button, off by default. Payments and your saved settings do not change.
 
 = 1.1.2 =
 The settings page makes no request to Blokbay until you press a button. Translations now come from translate.wordpress.org.

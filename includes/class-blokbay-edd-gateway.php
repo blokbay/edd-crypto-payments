@@ -254,6 +254,7 @@ class Blokbay_EDD_Gateway {
 	 */
 	public function connect_box() {
 		echo Blokbay_EDD_Connect::settings_top( $this->api() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built and escaped piece by piece in Blokbay_EDD_Connect (it contains form fields, which wp_kses_post would remove).
+		blokbay_edd_chat_row();
 	}
 
 	/**
